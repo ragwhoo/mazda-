@@ -71,47 +71,20 @@ async function init() {
     })
   })
 
-  const DECAL_BASE_Y = 1.2
-  let revealTween = null
-  let hideTween = null
-
   ScrollTrigger.create({
     trigger: '.sec-checker',
-    start: 'top bottom',
+    start: 'top top',
     end: 'bottom top',
-    onEnter: () => {
-      decal.visible = true
-      if (hideTween) hideTween.kill()
-      revealTween = gsap.to(decal.position, {
-        y: DECAL_BASE_Y, duration: 1.2, ease: 'power3.out',
-        overwrite: true,
-      })
-    },
-    onLeave: () => { decal.position.y = DECAL_BASE_Y },
-    onEnterBack: () => {
-      decal.visible = true
-      decal.position.y = DECAL_BASE_Y + 2.5
-      if (hideTween) hideTween.kill()
-      revealTween = gsap.to(decal.position, {
-        y: DECAL_BASE_Y, duration: 0.8, ease: 'power3.out',
-        overwrite: true,
-      })
-    },
+    onEnter: () => { decal.visible = true },
+    onEnterBack: () => { decal.visible = true },
+    onLeaveBack: () => { decal.visible = false },
   })
 
   ScrollTrigger.create({
     trigger: '.sec-img',
-    start: 'top bottom',
-    end: 'top top',
-    onEnter: () => {
-      if (revealTween) revealTween.kill()
-      decal.position.y = DECAL_BASE_Y
-      hideTween = gsap.to(decal.position, {
-        y: DECAL_BASE_Y + 4.5, duration: 0.6, ease: 'power2.in',
-        overwrite: true,
-        onComplete: () => { decal.visible = false },
-      })
-    },
+    start: 'top top',
+    end: 'bottom top',
+    onLeave: () => { decal.visible = false },
   })
 
   ScrollTrigger.refresh()
