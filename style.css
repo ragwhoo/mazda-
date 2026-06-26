@@ -3,6 +3,8 @@ html, body {
   background: #000;
   scroll-behavior: smooth;
 }
+html::-webkit-scrollbar { display: none; }
+html { -ms-overflow-style: none; scrollbar-width: none; }
 body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; overflow-x: hidden; }
 
 #canvas-container {
@@ -93,6 +95,60 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
 
 .sec-content.right .sec-image {
   margin-left: auto;
+}
+
+.sec-content.split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 6vw;
+}
+
+.sec-left {
+  flex: 1;
+}
+
+.sec-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.spec {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.spec-val {
+  font-family: 'Anton', sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: #000;
+  letter-spacing: -0.03em;
+  min-width: 90px;
+  text-align: right;
+}
+
+.spec-detail {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(0,0,0,0.5);
+  font-weight: 600;
+}
+
+.spec-unit {
+  font-weight: 700;
+  color: rgba(0,0,0,0.25);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-right: 0.3rem;
 }
 
 .marker-rail {

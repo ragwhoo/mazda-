@@ -50,6 +50,27 @@ async function init() {
     },
   })
 
+  document.querySelectorAll('.spec-val[data-target]').forEach(el => {
+    const target = parseFloat(el.dataset.target)
+    const isDecimal = target % 1 !== 0
+    let tween = null
+    ScrollTrigger.create({
+      trigger: el.closest('.section'),
+      start: 'top 80%',
+      onEnter: () => {
+        if (tween) tween.kill()
+        el.textContent = isDecimal ? '0.0' : '0'
+        const obj = { v: 0 }
+        tween = gsap.to(obj, {
+          v: target, duration: 2, ease: 'power3.out',
+          onUpdate: () => {
+            el.textContent = isDecimal ? obj.v.toFixed(1) : Math.round(obj.v)
+          },
+        })
+      },
+    })
+  })
+
   ScrollTrigger.refresh()
 
   function animate() {
