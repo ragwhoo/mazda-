@@ -83,8 +83,8 @@ async function init() {
   ScrollTrigger.create({
     trigger: '.sec-img',
     start: 'top top',
-    end: 'bottom top',
-    onLeave: () => { decal.visible = false },
+    onEnter: () => { decal.visible = false },
+    onLeaveBack: () => { decal.visible = true },
   })
 
   ScrollTrigger.refresh()
