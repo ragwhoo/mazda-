@@ -1,8 +1,9 @@
 import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 export function createScene(container) {
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x111122)
+  scene.background = new THREE.Color(0xffffff)
 
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100)
   camera.position.set(4.59, 0.14, -0.14)
@@ -43,6 +44,19 @@ export function createScene(container) {
   const rim = new THREE.DirectionalLight(0xffffff, 0.4)
   rim.position.set(0, 2, -8)
   scene.add(rim)
+
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 20),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
+  )
+  ground.rotation.x = -Math.PI / 2
+  ground.position.y = -0.8
+  ground.receiveShadow = true
+  scene.add(ground)
+
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+  pmrem.dispose()
 
   const resize = () => {
     camera.aspect = window.innerWidth / window.innerHeight
