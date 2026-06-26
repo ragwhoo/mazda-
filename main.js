@@ -42,7 +42,7 @@ async function init() {
   })
 
   ScrollTrigger.create({
-    trigger: '.section',
+    trigger: '.section[data-camera="Hero"]',
     start: 'top top',
     end: 'bottom top',
     onUpdate: (self) => {

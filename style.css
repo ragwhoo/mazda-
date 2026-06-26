@@ -151,6 +151,11 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
   margin-right: 0.3rem;
 }
 
+.sec-fullimg {
+  background-size: cover;
+  background-position: center;
+}
+
 .marker-rail {
   position: fixed;
   right: 40px;
