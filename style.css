@@ -18,6 +18,81 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
   z-index: 1;
   height: 100vh;
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+
+.sec-content {
+  padding: 0 6vw;
+  width: 100%;
+}
+
+.sec-content.right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.sec-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 6px;
+  color: rgba(0,0,0,0.2);
+  margin-bottom: 1.5rem;
+}
+
+.sec-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.3);
+  margin-bottom: 0.5rem;
+}
+
+.sec-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(5rem, 20vw, 16rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: #000;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  mix-blend-mode: difference;
+}
+
+.sec-title .t-light {
+  display: block;
+  color: #c00;
+  font-size: clamp(3rem, 12vw, 10rem);
+}
+
+.sec-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(0,0,0,0.45);
+  max-width: 480px;
+}
+
+.sec-content.right .sec-desc {
+  margin-left: auto;
+}
+
+.sec-image {
+  width: 100%;
+  max-width: 420px;
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  margin-top: 2rem;
+  border-radius: 3px;
+}
+
+.sec-content.right .sec-image {
+  margin-left: auto;
 }
 
 .marker-rail {
