@@ -65,26 +65,23 @@ export function createScene(container) {
   const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   pmrem.dispose()
 
-  const overlayTex = new THREE.TextureLoader().load('/overlay.png')
-  const overlay = new THREE.Mesh(
-    new THREE.PlaneGeometry(6, 4.5),
-    new THREE.MeshBasicMaterial({
-      map: overlayTex,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    })
-  )
-  overlay.position.set(3, 0.5, 0)
-  overlay.rotation.y = Math.PI / 2
-  scene.add(overlay)
-
   const revealLight = new THREE.SpotLight(0xffffff, 200, 30, Math.PI / 5, 0.6, 1)
   revealLight.position.set(-3, 3, 5)
   revealLight.target.position.set(0, -0.4, 0)
   scene.add(revealLight)
   scene.add(revealLight.target)
+
+  const overlayTex = new THREE.TextureLoader().load('/overlay.png')
+  const overlay = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: overlayTex,
+      transparent: true,
+      depthWrite: false,
+    })
+  )
+  overlay.position.set(-5, 0, 0)
+  overlay.scale.set(14, 10, 1)
+  scene.add(overlay)
   ground.visible = false
 
   const allLights = [ambient, hemi, lgt8, lgt9, lgt10, lgt13]

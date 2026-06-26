@@ -43,10 +43,10 @@ async function init() {
 
   ScrollTrigger.create({
     trigger: '.section',
-    start: 'top bottom',
+    start: 'top top',
     end: 'bottom top',
     onUpdate: (self) => {
-      overlay.position.y = -0.5 + self.progress * 15
+      overlay.position.y = self.progress * 10
     },
   })
 
