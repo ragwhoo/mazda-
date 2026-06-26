@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import positions from './positions.json'
 
-const sectionOrder = ['Hero', 'front', '3/4', 'back view', 'top view', 'top view', 'top view', 'top view', 'top view', 'top view', 'back view']
+const sectionOrder = ['Hero', 'front', '3/4', 'back view', 'top view', 'top view', 'top view', 'top view', 'top view', 'back view']
 
 export function getCameraPosition(sectionIndex) {
   const key = sectionOrder[sectionIndex]

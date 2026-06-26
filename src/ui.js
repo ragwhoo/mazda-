@@ -2,11 +2,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export function initUI() {
   const dots = document.querySelectorAll('.marker-dot')
-
-  const cameras = ['Hero', 'front', '3/4', 'back view', 'top view']
+  const allSections = document.querySelectorAll('.section')
 
   dots.forEach((dot) => {
-    const section = document.querySelector(`.section[data-camera="${cameras[dot.dataset.index]}"]`)
+    const idx = parseInt(dot.dataset.index)
+    const section = allSections[idx]
     if (!section) return
     ScrollTrigger.create({
       trigger: section,

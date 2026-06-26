@@ -62,7 +62,6 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
   color: #000;
   letter-spacing: -0.03em;
   margin-bottom: 1.5rem;
-  mix-blend-mode: difference;
 }
 
 .sec-title .t-light {
@@ -112,6 +111,51 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
 .sec-right {
   text-align: right;
   flex-shrink: 0;
+  width: 45%;
+  max-width: 500px;
+}
+
+.sec-img-el {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+}
+
+.legend-decor {
+  position: absolute;
+  right: 5vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.legend-decor::before {
+  content: '';
+  position: absolute;
+  inset: 30px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.legend-decor::after {
+  content: '';
+  position: absolute;
+  inset: 70px;
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
+
+.sec-right .sec-image {
+  width: 100%;
+  height: 280px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 3px;
 }
 
 .specs {
@@ -156,6 +200,10 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
   background-position: center;
 }
 
+.sec-white {
+  background: #fff;
+}
+
 .sec-red {
   background: #c00;
   display: flex;
@@ -171,7 +219,7 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
   top: 0;
   width: 35%;
   height: 100%;
-  background: repeating-conic-gradient(#fff 0% 25%, transparent 0% 50%) 0 0 / 40px 40px;
+  background: repeating-conic-gradient(#fff 0% 25%, transparent 0% 50%) 0 0 / 80px 80px;
   mix-blend-mode: overlay;
   opacity: 0.3;
 }
