@@ -1,41 +1,42 @@
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getCameraPosition, lerpCamera } from './camera'
-
-gsap.registerPlugin(ScrollTrigger)
 
 export function initScroll(camera) {
   const sections = document.querySelectorAll('.section')
-  let currentIndex = 0
-  let fromPos = null
-  let fromTarget = null
+  const totalSections = sections.length
 
-  sections.forEach((section, i) => {
-    const cam = getCameraPosition(i)
-    if (!cam) return
+  const state = { progress: 0 }
+  let tween = null
 
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top bottom',
-      end: 'bottom top',
-      onEnter: () => {
-        const prev = getCameraPosition(Math.max(0, i - 1))
-        fromPos = prev ? prev.position : cam.position
-        fromTarget = prev ? prev.target : cam.target
-        currentIndex = i
-      },
-      onEnterBack: () => {
-        const next = getCameraPosition(Math.min(sections.length - 1, i + 1))
-        fromPos = next ? next.position : cam.position
-        fromTarget = next ? next.target : cam.target
-        currentIndex = i
-      },
-      onUpdate: (self) => {
-        const toCam = getCameraPosition(currentIndex)
-        if (!fromPos || !toCam) return
-        const t = self.direction === -1 ? 1 - self.progress : self.progress
-        lerpCamera(camera, fromPos, fromTarget, toCam.position, toCam.target, t)
-      }
+  function updateCamera() {
+    const pos = state.progress * (totalSections - 1)
+    const idx = Math.floor(pos)
+    const t = pos - idx
+    const fromIdx = Math.max(0, idx)
+    const toIdx = Math.min(idx + 1, totalSections - 1)
+    const fromCam = getCameraPosition(fromIdx)
+    const toCam = getCameraPosition(toIdx)
+    if (fromCam && toCam) {
+      lerpCamera(camera, fromCam.position, fromCam.target, toCam.position, toCam.target, t)
+    }
+  }
+
+  const OFFSET = 0.12
+
+  window.addEventListener('scroll', () => {
+    const docHeight = document.body.scrollHeight - window.innerHeight
+    if (docHeight <= 0) return
+    const raw = Math.min(1, Math.max(0, window.scrollY / docHeight))
+    const target = raw <= OFFSET ? 0 : (raw - OFFSET) / (1 - OFFSET)
+    if (tween) tween.kill()
+    tween = gsap.to(state, {
+      progress: target,
+      duration: 0.6,
+      ease: 'power2.out',
+      overwrite: true,
+      onUpdate: updateCamera,
     })
-  })
+  }, { passive: true })
+
+  gsap.ticker.add(updateCamera)
 }
