@@ -156,6 +156,72 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #fff; 
   background-position: center;
 }
 
+.sec-red {
+  background: #c00;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sec-checker::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 35%;
+  height: 100%;
+  background: repeating-conic-gradient(#fff 0% 25%, transparent 0% 50%) 0 0 / 40px 40px;
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+}
+
+.sec-img {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.sec-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 0;
+}
+
+.sec-img .sec-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sec-label-white {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 0.5rem;
+}
+
+.sec-title-red {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(4rem, 16vw, 12rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.sec-desc-white {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+}
+
 .marker-rail {
   position: fixed;
   right: 40px;

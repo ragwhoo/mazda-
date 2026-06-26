@@ -84,6 +84,22 @@ export function createScene(container) {
   scene.add(overlay)
   ground.visible = false
 
+  const decalTex = new THREE.TextureLoader().load('/gemini.png')
+  const decal = new THREE.Mesh(
+    new THREE.PlaneGeometry(8, 4.5),
+    new THREE.MeshBasicMaterial({
+      map: decalTex,
+      transparent: true,
+      depthWrite: false,
+      opacity: 1,
+    })
+  )
+  decal.position.set(0, 1.2, -0.2)
+  decal.rotation.x = -Math.PI / 2
+  decal.rotation.z = Math.PI
+  decal.visible = false
+  scene.add(decal)
+
   const allLights = [ambient, hemi, lgt8, lgt9, lgt10, lgt13]
   const lightIntensities = [0.2, 0.25, 2.5, 0.5, 0.3, 0.5]
 
@@ -94,5 +110,5 @@ export function createScene(container) {
   }
   window.addEventListener('resize', resize)
 
-  return { scene, camera, renderer, overlay, revealLight, allLights, lightIntensities, bg: scene.background, envMap, ground, resize }
+  return { scene, camera, renderer, overlay, decal, revealLight, allLights, lightIntensities, bg: scene.background, envMap, ground, resize }
 }
