@@ -30,7 +30,7 @@ async function init() {
 
   initScroll(camera)
   initUI()
-  const { composer } = initPostProcessing(scene, camera, renderer)
+  const { composer, resize: ppResize } = initPostProcessing(scene, camera, renderer)
 
   // Set final state immediately
   scene.environment = envMap
@@ -87,13 +87,14 @@ async function init() {
     onLeaveBack: () => { decal.visible = true },
   })
 
+  window.addEventListener('resize', ppResize)
+
   ScrollTrigger.refresh()
 
   function animate() {
-    requestAnimationFrame(animate)
     composer.render()
   }
-  animate()
+  renderer.setAnimationLoop(animate)
 }
 
 init()

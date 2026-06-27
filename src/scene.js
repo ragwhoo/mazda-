@@ -11,7 +11,7 @@ export function createScene(container) {
 
   const renderer = new THREE.WebGLRenderer({ antialias: true })
   renderer.setSize(window.innerWidth, window.innerHeight)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 0.5
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -28,8 +28,8 @@ export function createScene(container) {
   const lgt8 = new THREE.DirectionalLight(0xffffff, 0)
   lgt8.position.set(3.472, 5.914, 3.444)
   lgt8.castShadow = true
-  lgt8.shadow.mapSize.width = 4096
-  lgt8.shadow.mapSize.height = 4096
+  lgt8.shadow.mapSize.width = 2048
+  lgt8.shadow.mapSize.height = 2048
   lgt8.shadow.camera.near = 0.1
   lgt8.shadow.camera.far = 20
   lgt8.shadow.camera.left = -8
